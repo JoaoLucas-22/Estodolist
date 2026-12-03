@@ -138,7 +138,7 @@ def logout():
 @app.before_request
 def proteger_rotas():
     publicas = ("login", "static")
-    if request.endpoint not in publicas and not session.get("login"):
+    if request.endpoint not in publicas and not session.get("logado"):
         return redirect("/login")
 
 if __name__=="__main__":
