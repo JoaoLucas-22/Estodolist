@@ -20,12 +20,12 @@
 
             <label for="nome_tarefa" class="block font-medium">Nome</label>
             <input type="text" id="nome_tarefa" name="nome_tarefa"
-            value="{{dados.nome_tarefa}}" required class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
+            value="{{ dados.nome_tarefa or '' }}" required class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
 
             <label for="descricao" class="block font-medium">Descrição</label>
             <textarea id="descricao" name="descricao" rows="3" class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">{{ dados.descricao or "" }}</textarea>
 
-            <label for="categoria" class="block font-medium">categoria</label>
+            <label for="categoria" class="block font-medium">Categoria</label>
             <select name="categoria" id="categoria" required class="w-full border rounded-lg p-3 bg-white">
                 {% for c in categorias %}
                     <option value="{{ c }}" {% if dados.categoria == c %}selected{% endif %}>{{ c }}</option>
@@ -34,7 +34,7 @@
 
             <label for="data_prazo" class="block font-medium">Prazo</label>
             <input type="date" id="data_prazo" name="data_prazo"
-            values="{{ dados.data_prazo }}" required class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
+            value="{{ dados.data_prazo or '' }}" required class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-400">
 
             <label for="prioridade" class="block font-medium">Prioridade</label>
             <select name="prioridade" id="prioridade" required class="w-full border rounded-lg p-3 bg-white">

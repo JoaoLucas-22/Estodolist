@@ -44,6 +44,30 @@ def inserir_tarefa(nome_tarefa,descricao,categoria,data_prazo,prioridade):
         cursor.close()
         conexao.close()
 
+def reabrir_tarefa(idtarefa):
+    conexao, cursor = conectar()
+
+    if conexao is None:
+        return False
+
+    try:
+        sql = """
+            UPDATE tarefa
+            SET status = 'Pendente'
+            WHERE idTarefa = %s
+        """
+        cursor.execute(sql, (idtarefa,))
+        conexao.commit()
+        return cursor.rowcount > 0
+
+    except Error as erro:
+        print(f"ERRO! Falha ao reabrir a tarefa: {erro}")
+        return False
+    finally:
+        cursor.close()
+        conexao.close()
+
+
 # ------------------------------------------------------------
 # Retorna todas as tarefas cadastradas no Banco de Dados
 def consultar_tarefas():
@@ -67,6 +91,7 @@ def consultar_tarefas():
                 categoria,
                 prioridade
               FROM tarefa
+              ORDER BY dataPrazo, FIELD(prioridade, 'ALTA', 'MEDIA', 'BAIXA')
               """
         # Executa o comando da variável SQL
         cursor.execute(sql)
@@ -100,7 +125,7 @@ def concluir_tarefa(idtarefa):
         
         conexao.commit() # Confirma a alteração nos dados
 
-        return True
+        return cursor.rowcount > 0
 
     except Error as erro:
         print(f"ERRO! Falha ao concluir a tarefa: {erro}")
@@ -161,7 +186,7 @@ def apagar_tarefa(idtarefa):
         
         conexao.commit() # Confirma a exclusão nos dados
 
-        return True
+        return cursor.rowcount > 0
 
     except Error as erro:
         print(f"ERRO! Falha ao excluir a tarefa: {erro}")
@@ -182,7 +207,7 @@ def buscar_tarefa(idtarefa):
         return cursor.fetchone() # Um dicionário, ou None se não existir
     except Error as erro:
         print(f"ERRO! falha ao buscar a tarefa: {erro}")
-        
+        return None
     finally:
         cursor.close()
         conexao.close()

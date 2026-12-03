@@ -1,13 +1,13 @@
+import os
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, apagar_tarefa, alterar_tarefa)
-...
+from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, concluir_tarefa, reabrir_tarefa, apagar_tarefa, alterar_tarefa)
 
 app = Flask(__name__)
-app.secret_key = 'senai' #Chave secreta para a sessão do Flask
+app.secret_key = os.environ.get('SECRET_KEY', 'senai') #Chave secreta para a sessão do Flask
 
-ADMIN_EMAIL = 's8017292@gmail.com'
-ADMIN_SENHA = '1234'
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 's8017292@gmail.com')
+ADMIN_SENHA = os.environ.get('ADMIN_SENHA', '1234')
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 
@@ -16,9 +16,9 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=No
     if len(nome) < 5 or len(nome) > 30 or nome.isdigit():
         erros.append("Nome: de 5 a 30 caracteres, não só números.")
     if len(descricao) > 100:
-        erros.append("Descrição: no máximo 100 caacteres.")
-    if len(categoria) < 5 or len(categoria) > 30 or categoria.isdigit():
-        erros.append("Categoria: de 5 a 30 caracteres, não só números.")
+        erros.append("Descrição: no máximo 100 caracteres.")
+    if categoria not in CATEGORIAS:
+        erros.append("Categoria inválida.")
     if prioridade not in ("ALTA", "MEDIA", "BAIXA"):
         erros.append("Prioridade inválida.")
 
@@ -26,7 +26,7 @@ def validar_tarefa(nome, descricao, categoria, prazo, prioridade, prazo_atual=No
     try:
         data = date.fromisoformat(prazo)
         if data < date.today() and prazo != prazo_atual:
-            erros.append("Prazo> a data não pode ser no passado.")
+            erros.append("Prazo: a data não pode ser no passado.")
     except ValueError:
         erros.append("Prazo: Informe uma data válida")
     return erros
@@ -45,7 +45,7 @@ def adicionar():
     erros = validar_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade)
 
     if erros:
-        return render_template("formulario.html", categoria=CATEGORIAS, dados=request.form, erros=erros)
+        return render_template("formulario.html", categorias=CATEGORIAS, dados=request.form, erros=erros)
     
     if inserir_tarefa(nome_tarefa, descricao, categoria, data_prazo, prioridade):
         flash("Tarefa adicionada com sucesso!")
@@ -76,10 +76,23 @@ def login():
     else:
         return render_template('login.html', msgerro = "E-mail ou senha incorretos")
 
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+
+    if tarefa is None or tarefa["status"] != "Concluída":
+        flash("Não há o que reabrir nessa tarefa.")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta e marcada como pendente.")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
+
+    return redirect("/")
+
 @app.route("/concluir/<int:idtarefa>", methods=["POST"])
 def concluir(idtarefa):
     tarefa = buscar_tarefa(idtarefa)
-    if tarefa is None or tarefa["status"] == "Conclída":
+    if tarefa is None or tarefa["status"] == "Concluída":
         flash("Não há o que concluir nessa tarefa.")
     elif concluir_tarefa(idtarefa):
         flash("Tarefa concluída. Bom trabalho")
@@ -95,8 +108,10 @@ def excluir(idtarefa):
         return redirect("/")
     if request.method == "GET":
         return render_template("confirmar_exclusao.html", tarefa=tarefa)
-    apagar_tarefa(idtarefa)
-    flash("Tarefa excluída")
+    if apagar_tarefa(idtarefa):
+        flash("Tarefa excluída")
+    else:
+        flash("Não foi possível excluir a tarefa.")
     return redirect("/")
 
 @app.route("/editar/<int:idtarefa>", methods=["GET", "POST"])
@@ -141,5 +156,9 @@ def proteger_rotas():
     if request.endpoint not in publicas and not session.get("logado"):
         return redirect("/login")
 
+@app.errorhandler(404)
+def pagina_nao_encontrada(erro):
+    return render_template("erro404.html"), 404
+
 if __name__=="__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1", port=5000)
