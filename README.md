@@ -1,194 +1,173 @@
+<div align="center">
+
 # EsToDoList
 
->  Sistema web para organizar tarefas com categoria, prazo e prioridade.
+**Organize tarefas, acompanhe prazos e escolha suas prioridades.**
 
-<!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
+Projeto do curso Técnico em Desenvolvimento de Sistemas · SESI/SENAI Itapeva
 
-**Autor(a):** João Lucas de Oliveira Pimentel 
-**Turma:** Técnico em Desenvolvimento de Sistemas, SENAI, 2026
-**Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
-**Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
-**Escola:** SENAI/SESI Itapeva
+[**Abrir o site**](https://estodolist-gamma.vercel.app) · [Publicação e configuração](docs/DEPLOY.md) · [Código-fonte](https://github.com/JoaoLucas-22/Estodolist)
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-101827?style=flat&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-181818?style=flat&logo=supabase)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel)
 
+</div>
 
-## Sobre o projeto
+## Sobre
 
-<!-- Escreva 3 a 5 linhas com as suas palavras: qual problema o sistema resolve, quem usa e o que dá para fazer nele. Não copie do enunciado. -->
+O EsToDoList reúne tarefas de estudo e do dia a dia em uma lista com categoria, descrição, prazo, prioridade e status. O sistema foi desenvolvido para praticar rotas Flask, templates, validação de formulários, operações SQL e publicação de uma aplicação com banco na nuvem.
 
-O projeto EsToDolist web tem o a finalidade de ajudar estudantes com a organização diaria, em realção a perda de praso e de informações relevantes da sua tarefa.
+A versão publicada usa **PostgreSQL no Supabase** e **Flask na Vercel**. O acesso depende do login configurado pelo responsável pelo projeto.
 
 ## Funcionalidades
 
-<!-- Marque com \[x] o que o SEU sistema faz hoje. Deixe \[ ] no que ainda não faz. Seja honesto(a): é isso que mostra a evolução do projeto. -->
-
-* \[x] Entrar no sistema com login e sair (logout)
-* \[x] Proteger as páginas: sem login, o sistema manda para a tela de entrada
-* \[x] Cadastrar tarefa, com nome, descrição, categoria, prazo e prioridade
-* \[x] Listar as tarefas, com a prioridade e o status de cada uma
-* \[x] Validar o formulário (campos obrigatórios e prazo válido)
-* \[x] Concluir tarefa
-* \[x] Editar tarefa
-* \[x] Excluir tarefa, com tela de confirmação
-* \[x] Reabrir tarefa concluída (desafio da Aula 19)
-* \[x] Publicar o sistema na internet (deploy), previsto para a próxima aula
+- Login, logout e proteção das páginas por sessão.
+- Cadastro e edição com validação de nome, descrição, categoria, prazo e prioridade.
+- Listagem de tarefas e contador de pendências.
+- Conclusão e reabertura de tarefas.
+- Exclusão com tela de confirmação.
+- Interface com Tailwind CSS e layout adaptável.
 
 ## Telas
 
-<!--
-Tire prints do sistema funcionando (tecla Windows + Shift + S) e salve na
-pasta docs/prints do projeto. Troque os nomes abaixo pelos nomes dos seus
-arquivos. Se a imagem não aparecer no GitHub, confira se o nome do arquivo
-está igualzinho (maiúsculas e minúsculas contam) e se você fez o push da pasta.
-Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
+Capturas da versão local registradas durante o desenvolvimento.
 
-|Login|Lista de tarefas|
-|-|-|
-|!\[Tela de login](docs/prints/login.png)|!\[Lista de tarefas](docs/prints/lista.png)|
+| Login | Lista de tarefas |
+| --- | --- |
+| <img src="docs/prints/login.png" alt="Tela de login" width="260"> | <img src="docs/prints/tarefas.png" alt="Lista de tarefas" width="260"> |
 
-|Nova tarefa|Tarefa concluída e botão Reabrir|
-|-|-|
-|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
+| Cadastro | Tarefa concluída |
+| --- | --- |
+| <img src="docs/prints/formulario.png" alt="Formulário de nova tarefa" width="260"> | <img src="docs/prints/concluida.png" alt="Tarefa concluída com opção de reabrir" width="260"> |
 
-## Tecnologias usadas
+## Tecnologias
 
-|Parte|Tecnologia|
-|-|-|
-|Linguagem|Python 3|
-|Framework web|Flask|
-|Páginas (templates)|HTML com Jinja|
-|Estilo|Tailwind CSS (pela CDN) e um `style.css`|
-|Banco de dados|MySQL|
-|Conexão com o banco|mysql-connector-python|
-|Controle de versão|Git e GitHub|
+| Parte | Tecnologia |
+| --- | --- |
+| Back-end | Python e Flask |
+| Templates | HTML e Jinja |
+| Estilo | Tailwind CSS por CDN e CSS local |
+| Banco atual | PostgreSQL no Supabase |
+| Acesso ao banco | Psycopg 3 e consultas parametrizadas |
+| Configuração local | python-dotenv |
+| Hospedagem | Vercel |
+| Versionamento | Git e GitHub |
 
-## Como rodar no seu computador
+## Executar no computador
 
-### O que você precisa ter instalado
+Requer Python 3 com suporte às dependências do projeto, Git e um projeto Supabase com a tabela criada.
 
-* Python 3 (confira com `python --version`)
-* MySQL Server e MySQL Workbench
-* Git
+### 1. Baixar e instalar
 
-### Passo a passo
-
-**1. Baixe o projeto**
-
-```
-git clone https://github.com/\[SEU-USUARIO]/\[NOME-DO-REPOSITORIO].git
-cd \[NOME-DO-REPOSITORIO]
+```powershell
+git clone https://github.com/JoaoLucas-22/Estodolist.git
+cd Estodolist
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**2. Instale as bibliotecas**
+### 2. Preparar o banco
 
-```
-pip install flask mysql-connector-python
-```
+No **SQL Editor** do projeto Supabase, execute [supabase.sql](supabase.sql). Esse é o script da versão atual; o script MySQL antigo está guardado em [docs/legacy](docs/legacy/README.md).
 
-**3. Crie o banco de dados**
+### 3. Configurar o ambiente
 
-Abra o arquivo `scriptbd.sql` no MySQL Workbench e clique no raio para executar.
-
-> \*\*Atenção:\*\* esse script apaga o banco `estodolist` e todas as tarefas cadastradas toda vez que é executado.
-
-**4. Confira a conexão com o banco**
-
-No arquivo `database.py`, na função `conectar`, confira se `host`, `user`, `password` e `database` são os do **seu** MySQL.
-
-**5. Ligue o sistema**
-
-```
-python app.py
+```powershell
+Copy-Item .env.example .env
 ```
 
-**6. Abra no navegador**
+Edite o arquivo local `.env`:
 
-Acesse `http://localhost:5000`. O login de teste está definido no início do `app.py` (`ADMIN\_EMAIL` e `ADMIN\_SENHA`).
+| Variável | O que preencher |
+| --- | --- |
+| `SECRET_KEY` | Chave longa e aleatória para a sessão |
+| `ADMIN_EMAIL` | E-mail escolhido para entrar no sistema |
+| `ADMIN_SENHA` | Senha de acesso ao sistema |
+| `DATABASE_URL` | Conexão PostgreSQL do Transaction pooler, porta 6543, com `sslmode=require` |
 
-<!-- Se o seu projeto tem algum passo a mais (outro arquivo SQL, outra biblioteca, outra porta), acrescente aqui. Teste os passos em uma pasta nova para ter certeza de que funcionam. -->
+Para gerar uma chave:
 
-## Estrutura do projeto
-
-<!-- Confira se a árvore abaixo é a mesma da sua pasta. Se tiver arquivos a mais ou a menos, ajuste. -->
-
-```
-EsToDoList/
-├── app.py                 # Rotas do site (o "cérebro")
-├── database.py            # Funções que conversam com o banco (SQL)
-├── scriptbd.sql           # Cria o banco e a tabela
-├── static/
-│   └── style.css          # Estilos próprios
-├── templates/
-│   ├── base.html          # Molde de todas as páginas
-│   ├── \_mensagens.html    # Mensagens (flash) de aviso
-│   ├── index.html         # Lista de tarefas
-│   ├── formulario.html    # Cadastrar e editar tarefa
-│   ├── confirmar\_exclusao.html
-│   └── login.html
-└── README.md
+```powershell
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-## Rotas do sistema
+O `.env` é privado e está no `.gitignore`. O `.env.example` contém somente exemplos.
 
-|Rota|Método|O que faz|
-|-|-|-|
-|`/`|GET|Mostra a lista de tarefas|
-|`/login`|GET e POST|Mostra o formulário e confere e-mail e senha|
-|`/logout`|GET|Encerra o acesso e volta para o login|
-|`/adicionar`|GET e POST|Mostra o formulário e cadastra a tarefa|
-|`/editar/<id>`|GET e POST|Mostra o formulário preenchido e salva a alteração|
-|`/concluir/<id>`|POST|Muda o status da tarefa para Concluída|
-|`/reabrir tarefa/<id>`|POST|Volta a tarefa concluída para Pendente|
-|`/excluir/<id>`|GET e POST|Pede a confirmação e apaga a tarefa|
+### 4. Iniciar
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Abra **http://localhost:5000**. Entre com o e-mail e a senha definidos no `.env`. Para iniciar novamente, repita somente o comando acima; para parar, pressione **Ctrl + C**.
+
+## Organização dos arquivos
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `app.py` | Configuração do Flask, sessão, validação e rotas |
+| `database.py` | Conexão PostgreSQL e operações com tarefas |
+| `supabase.sql` | Criação da tabela e restrição da API pública |
+| `requirements.txt` | Bibliotecas Python |
+| `.env.example` | Modelo de configuração |
+| `public/` | CSS e imagens servidos pelo site |
+| `templates/` | Telas HTML, layout e mensagens |
+| `docs/DEPLOY.md` | Guia de publicação e solução de erros |
+| `docs/prints/` | Capturas das telas |
+| `docs/legacy/` | Material da versão anterior em MySQL |
+
+## Rotas
+
+| Rota | Método | Função |
+| --- | --- | --- |
+| `/` | GET | Listar tarefas |
+| `/login` | GET, POST | Mostrar o formulário e autenticar |
+| `/logout` | GET | Encerrar a sessão |
+| `/adicionar` | GET, POST | Cadastrar tarefa |
+| `/editar/<id>` | GET, POST | Editar tarefa |
+| `/concluir/<id>` | POST | Concluir tarefa |
+| `/reabrir_tarefa/<id>` | POST | Voltar para pendente |
+| `/excluir/<id>` | GET, POST | Confirmar e excluir tarefa |
 
 ## Banco de dados
 
-Tabela `tarefa`:
+A tabela `public.tarefa` armazena:
 
-|Coluna|Tipo|Observação|
-|-|-|-|
-|`idTarefa`|INT|Chave primária, numerada sozinha pelo MySQL|
-|`nomeTarefa`|VARCHAR(30)|Obrigatório|
-|`descricao`|VARCHAR(100)|Opcional|
-|`categoria`|VARCHAR(30)|Obrigatório|
-|`dataPrazo`|DATE|Obrigatório|
-|`prioridade`|ENUM|`ALTA`, `MEDIA` ou `BAIXA`|
-|`status`|ENUM|`Pendente`, `Concluída` ou `Não realizada` (padrão: Pendente)|
+| Campo no SQL | Tipo | Regra |
+| --- | --- | --- |
+| `idTarefa` | INTEGER / identity | Chave primária |
+| `nomeTarefa` | VARCHAR(30) | Obrigatório |
+| `descricao` | VARCHAR(100) | Opcional |
+| `categoria` | VARCHAR(30) | Obrigatório |
+| `dataPrazo` | DATE | Obrigatório |
+| `prioridade` | VARCHAR(5) | ALTA, MEDIA ou BAIXA |
+| `status` | VARCHAR(15) | Pendente, Concluída ou Não realizada |
 
-## Desafio da Aula 19: reabrir tarefa
+Os identificadores sem aspas são normalizados para minúsculas pelo PostgreSQL. As consultas usam aliases como `nome_tarefa` e `data_prazo` para entregar os dados aos templates.
 
-<!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
+A conexão do Flask é feita diretamente com PostgreSQL; o projeto não usa a Data API do Supabase. O script habilita RLS e revoga o acesso dos papéis `anon` e `authenticated` à tabela.
 
-**O problema:** antes, não era possível reabrir uma tarefa concluída caso fosse marcada por engano ou precisasse ser retomada. Com o botão Reabrir, o usuário pode voltar seu status para pendente sem precisar cadastrá-la novamente.
+## Reabrir uma tarefa
 
-**Como resolvi:**
+A função `reabrir_tarefa` executa um `UPDATE` parametrizado que muda o status para `Pendente`. A rota `/reabrir_tarefa/<id>` consulta a tarefa antes de tentar a alteração e recebe POST. O template apresenta o botão quando o status é diferente de `Pendente`.
 
-* Em `database.py`: \[O que faz a função `reabrir\_tarefa` e qual comando SQL ela usa?]
-* Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
-* Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
+## Validação e limites
 
-**O que aprendi / maior dificuldade:** Minha maior dificuldade foi na cofiguração das rotas via Flask, pórem esse dessafio foi fundamental para auxiliar minha compreenção sobre as rotas.
+Na publicação de 10/12/2026 foram verificados login, cadastro no Supabase, edição, conclusão, exclusão e logout. O registro temporário usado no teste foi removido.
 
-## Limitações conhecidas
+- Existe um único login configurado por ambiente; não há cadastro de usuários ou listas individuais.
+- Busca por nome ainda é uma ideia para evolução, não uma funcionalidade implementada.
+- O banco depende de conexão com a internet; redes que restringem a porta 6543 podem prejudicar o teste local.
+- Os estilos do Tailwind usam CDN e dependem de acesso à internet.
 
+## Contexto acadêmico
 
+**Autor:** João Lucas de Oliveira Pimentel  
+**Curso:** Técnico em Desenvolvimento de Sistemas — SENAI/SESI Itapeva, 2026  
+**Unidades curriculares:** Projetos de Software I, Programação Back-end e Banco de Dados  
+**Professores:** João Paulo Lepinsk de Macedo e Rafael Ribas de Lima
 
-* A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
-* Existe um único usuário de teste; não há cadastro de usuários.
-* Outra limitação do projeto EstudoList é a dependência de conexão com a internet e de um servidor para acessar o sistema, dificultando seu uso quando não há acesso à rede.
-
-## Próximos passos
-
-* \[x] Publicar o sistema na internet (deploy)
-* \[x] Mover os segredos do código para variáveis de ambiente
-* \[x] Minha ultima ideia: buscar por nome
-
-## Autor
-
-**\João Lucas de Oliveira Pimentel**
-
-* GitHub: [https://github.com/JoaoLucas-22](https://github.com/JoaoLucas-22)
-* E-mail: joao.pimentel.senai@gmail.com
-
-<!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
-
+[Perfil no GitHub](https://github.com/JoaoLucas-22)
