@@ -1,22 +1,19 @@
--- Apagar o Database, caso exista
-DROP DATABASE IF EXISTS estodolist;
+--  Se o database existe (apagar)
+DROP DATABASE IF EXISTS estudolist;
 
--- Criar o novo database
-CREATE DATABASE estodolist;
+-- Criando o database
+CREATE DATABASE estudolist;
 
--- Colocar o database em uso
-USE estodolist;
+-- Colocando o database em uso
+USE estudolist;
 
--- Criar a tabela 
-CREATE TABLE tarefa (
+-- Criando a tabela (tarefa)
+CREATE TABLE tarefa(
     idTarefa INT PRIMARY KEY AUTO_INCREMENT,
     nomeTarefa VARCHAR(30) NOT NULL,
     descricao VARCHAR(100),
     categoria VARCHAR(30) NOT NULL,
     dataPrazo DATE NOT NULL,
     prioridade ENUM('ALTA','MEDIA','BAIXA') NOT NULL,
-    status ENUM('Pendente','Concluída','Não realizada') DEFAULT 'Pendente'
-);
-
-
-
+    status ENUM('Pendente','Concluída','Não realizada') DEFAULT "Pendente"
+); 

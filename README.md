@@ -1,161 +1,194 @@
-# 📋 EsToDoList
+# EsToDoList
 
-> Organize suas tarefas, controle seus prazos e transforme planejamento em produtividade.
+>  Sistema web para organizar tarefas com categoria, prazo e prioridade.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+<!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
-## 📖 Sobre o projeto
+**Autor(a):** João Lucas de Oliveira Pimentel 
+**Turma:** Técnico em Desenvolvimento de Sistemas, SENAI, 2026
+**Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
+**Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
+**Escola:** SENAI/SESI Itapeva
 
-O **EsToDoList** é uma aplicação web de gerenciamento de tarefas desenvolvida durante as aulas do curso técnico de Desenvolvimento de Sistemas do SENAI. O projeto integra front-end, back-end e banco de dados, aplicando os conceitos de CRUD, autenticação, validação de formulários e persistência de dados.
 
-## ✨ Funcionalidades
 
-- [x] Login administrativo e logout com sessão.
-- [x] Cadastro, listagem, edição e exclusão de tarefas (CRUD).
-- [x] Confirmação antes da exclusão.
-- [x] Conclusão e reabertura de tarefas.
-- [x] Organização por categoria, prazo e prioridade.
-- [x] Ordenação por prazo e, em seguida, prioridade.
-- [x] Validação de dados e mensagens de feedback.
-- [x] Interface responsiva e página de erro 404.
+## Sobre o projeto
 
-## 🖥️ Demonstração
+<!-- Escreva 3 a 5 linhas com as suas palavras: qual problema o sistema resolve, quem usa e o que dá para fazer nele. Não copie do enunciado. -->
 
-### Lista de tarefas
+O projeto EsToDolist web tem o a finalidade de ajudar estudantes com a organização diaria, em realção a perda de praso e de informações relevantes da sua tarefa.
 
-![Lista de tarefas](docs/Lista_de_tarefas.png)
+## Funcionalidades
 
-<details>
-<summary>Veja as demais telas</summary>
+<!-- Marque com \[x] o que o SEU sistema faz hoje. Deixe \[ ] no que ainda não faz. Seja honesto(a): é isso que mostra a evolução do projeto. -->
 
-### Login
+* \[x] Entrar no sistema com login e sair (logout)
+* \[x] Proteger as páginas: sem login, o sistema manda para a tela de entrada
+* \[x] Cadastrar tarefa, com nome, descrição, categoria, prazo e prioridade
+* \[x] Listar as tarefas, com a prioridade e o status de cada uma
+* \[x] Validar o formulário (campos obrigatórios e prazo válido)
+* \[x] Concluir tarefa
+* \[x] Editar tarefa
+* \[x] Excluir tarefa, com tela de confirmação
+* \[x] Reabrir tarefa concluída (desafio da Aula 19)
+* \[x] Publicar o sistema na internet (deploy), previsto para a próxima aula
 
-![Login](docs/login.png)
+## Telas
 
-### Cadastro de tarefas
+<!--
+Tire prints do sistema funcionando (tecla Windows + Shift + S) e salve na
+pasta docs/prints do projeto. Troque os nomes abaixo pelos nomes dos seus
+arquivos. Se a imagem não aparecer no GitHub, confira se o nome do arquivo
+está igualzinho (maiúsculas e minúsculas contam) e se você fez o push da pasta.
+Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 
-![Cadastro](docs/cadastrar_tarefa.png)
+|Login|Lista de tarefas|
+|-|-|
+|!\[Tela de login](docs/prints/login.png)|!\[Lista de tarefas](docs/prints/lista.png)|
 
-### Reabertura de tarefas
+|Nova tarefa|Tarefa concluída e botão Reabrir|
+|-|-|
+|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
 
-![Reabertura](docs/reabrir.png)
+## Tecnologias usadas
 
-</details>
+|Parte|Tecnologia|
+|-|-|
+|Linguagem|Python 3|
+|Framework web|Flask|
+|Páginas (templates)|HTML com Jinja|
+|Estilo|Tailwind CSS (pela CDN) e um `style.css`|
+|Banco de dados|MySQL|
+|Conexão com o banco|mysql-connector-python|
+|Controle de versão|Git e GitHub|
 
-## 🛠️ Tecnologias utilizadas
+## Como rodar no seu computador
 
-| Tecnologia | Finalidade |
-| --- | --- |
-| Python | Regras de negócio e back-end |
-| Flask | Rotas, sessões e formulários |
-| MySQL | Armazenamento das tarefas |
-| MySQL Connector/Python | Comunicação com o banco de dados |
-| HTML, CSS e Tailwind CSS | Interface responsiva |
-| Jinja2 | Renderização dinâmica dos templates |
+### O que você precisa ter instalado
 
-## 🚀 Como executar
+* Python 3 (confira com `python --version`)
+* MySQL Server e MySQL Workbench
+* Git
 
-### 1. Pré-requisitos
+### Passo a passo
 
-- Python 3.8 ou superior (preferencialmente uma versão atual).
-- MySQL Server instalado e em execução.
-- Internet para carregar o Tailwind CSS via CDN.
+**1. Baixe o projeto**
 
-### 2. Instale as dependências
-
-Abra o terminal na pasta do projeto:
-
-```bash
-python -m pip install flask mysql-connector-python
+```
+git clone https://github.com/\[SEU-USUARIO]/\[NOME-DO-REPOSITORIO].git
+cd \[NOME-DO-REPOSITORIO]
 ```
 
-### 3. Configure o banco de dados
+**2. Instale as bibliotecas**
 
-Execute o arquivo `scriptbd.sql` no MySQL Workbench para criar o banco `estodolist` e a tabela `tarefa`.
-
-> **Atenção:** esse script apaga o banco `estodolist` caso ele já exista. Faça backup antes de executá-lo.
-
-Opcionalmente, execute `dados_teste.sql` para inserir exemplos. Ajuste as credenciais da conexão em `database.py` de acordo com seu MySQL local.
-
-### 4. Configure o acesso administrativo
-
-No PowerShell, defina suas próprias credenciais e uma chave secreta aleatória antes de iniciar o sistema:
-
-```powershell
-$env:ADMIN_EMAIL = "admin@exemplo.com"
-$env:ADMIN_SENHA = Read-Host "Defina sua senha"
-$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+```
+pip install flask mysql-connector-python
 ```
 
-### 5. Inicie a aplicação
+**3. Crie o banco de dados**
 
-```bash
+Abra o arquivo `scriptbd.sql` no MySQL Workbench e clique no raio para executar.
+
+> \*\*Atenção:\*\* esse script apaga o banco `estodolist` e todas as tarefas cadastradas toda vez que é executado.
+
+**4. Confira a conexão com o banco**
+
+No arquivo `database.py`, na função `conectar`, confira se `host`, `user`, `password` e `database` são os do **seu** MySQL.
+
+**5. Ligue o sistema**
+
+```
 python app.py
 ```
 
-Acesse **http://127.0.0.1:5000** no navegador e entre com as credenciais configuradas.
+**6. Abra no navegador**
 
-## 📂 Estrutura do projeto
+Acesse `http://localhost:5000`. O login de teste está definido no início do `app.py` (`ADMIN\_EMAIL` e `ADMIN\_SENHA`).
 
-```text
+<!-- Se o seu projeto tem algum passo a mais (outro arquivo SQL, outra biblioteca, outra porta), acrescente aqui. Teste os passos em uma pasta nova para ter certeza de que funcionam. -->
+
+## Estrutura do projeto
+
+<!-- Confira se a árvore abaixo é a mesma da sua pasta. Se tiver arquivos a mais ou a menos, ajuste. -->
+
+```
 EsToDoList/
-├── app.py                    # Rotas e regras de negócio
-├── database.py               # Conexão e operações SQL
-├── teste_banco.py            # Teste de consulta ao banco
-├── scriptbd.sql              # Estrutura do banco de dados
-├── dados_teste.sql           # Dados de exemplo
-├── templates/
-│   ├── base.html
-│   ├── index.html
-│   ├── login.html
-│   ├── formulario.html
-│   ├── confirmar_exclusao.html
-│   ├── erro404.html
-│   └── _mensagens.html
+├── app.py                 # Rotas do site (o "cérebro")
+├── database.py            # Funções que conversam com o banco (SQL)
+├── scriptbd.sql           # Cria o banco e a tabela
 ├── static/
-│   └── style.css
-├── docs/                     # Capturas de tela
-├── .gitignore
+│   └── style.css          # Estilos próprios
+├── templates/
+│   ├── base.html          # Molde de todas as páginas
+│   ├── \_mensagens.html    # Mensagens (flash) de aviso
+│   ├── index.html         # Lista de tarefas
+│   ├── formulario.html    # Cadastrar e editar tarefa
+│   ├── confirmar\_exclusao.html
+│   └── login.html
 └── README.md
 ```
 
-## 🧠 Conceitos aplicados
+## Rotas do sistema
 
-- **CRUD:** Create, Read, Update e Delete.
-- **HTTP:** utilização dos métodos GET e POST.
-- **SQL:** consultas parametrizadas e operações de persistência.
-- **Validação:** nome de 5 a 30 caracteres, descrição de até 100 caracteres, categoria, prioridade e prazo válido.
-- **Autenticação:** controle de acesso por sessão Flask.
-- **Templates:** reaproveitamento de componentes com Jinja2.
+|Rota|Método|O que faz|
+|-|-|-|
+|`/`|GET|Mostra a lista de tarefas|
+|`/login`|GET e POST|Mostra o formulário e confere e-mail e senha|
+|`/logout`|GET|Encerra o acesso e volta para o login|
+|`/adicionar`|GET e POST|Mostra o formulário e cadastra a tarefa|
+|`/editar/<id>`|GET e POST|Mostra o formulário preenchido e salva a alteração|
+|`/concluir/<id>`|POST|Muda o status da tarefa para Concluída|
+|`/reabrir tarefa/<id>`|POST|Volta a tarefa concluída para Pendente|
+|`/excluir/<id>`|GET e POST|Pede a confirmação e apaga a tarefa|
 
-## 🧪 Teste do banco de dados
+## Banco de dados
 
-```bash
-python teste_banco.py
-```
+Tabela `tarefa`:
 
-O script consulta e exibe as tarefas cadastradas no banco.
+|Coluna|Tipo|Observação|
+|-|-|-|
+|`idTarefa`|INT|Chave primária, numerada sozinha pelo MySQL|
+|`nomeTarefa`|VARCHAR(30)|Obrigatório|
+|`descricao`|VARCHAR(100)|Opcional|
+|`categoria`|VARCHAR(30)|Obrigatório|
+|`dataPrazo`|DATE|Obrigatório|
+|`prioridade`|ENUM|`ALTA`, `MEDIA` ou `BAIXA`|
+|`status`|ENUM|`Pendente`, `Concluída` ou `Não realizada` (padrão: Pendente)|
 
-## 🔮 Melhorias futuras
+## Desafio da Aula 19: reabrir tarefa
 
-- [ ] Cadastro de múltiplos usuários.
-- [ ] Filtros e pesquisa de tarefas.
-- [ ] Modo escuro.
-- [ ] Painel com indicadores de produtividade.
-- [ ] Configuração das credenciais do banco por variáveis de ambiente.
-- [ ] Autenticação com senhas armazenadas de forma segura e proteção CSRF.
+<!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
 
-> Projeto educacional para execução local. Antes de publicar, revise as configurações de segurança e remova as credenciais padrão do código.
+**O problema:** antes, não era possível reabrir uma tarefa concluída caso fosse marcada por engano ou precisasse ser retomada. Com o botão Reabrir, o usuário pode voltar seu status para pendente sem precisar cadastrá-la novamente.
 
----
+**Como resolvi:**
 
-<div align="center">
+* Em `database.py`: \[O que faz a função `reabrir\_tarefa` e qual comando SQL ela usa?]
+* Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
+* Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
 
-**Desenvolvido durante o curso técnico de Desenvolvimento de Sistemas — SENAI.**
+**O que aprendi / maior dificuldade:** Minha maior dificuldade foi na cofiguração das rotas via Flask, pórem esse dessafio foi fundamental para auxiliar minha compreenção sobre as rotas.
 
-📚 Aprendendo na prática, evoluindo a cada linha de código.
+## Limitações conhecidas
 
-</div>
+
+
+* A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
+* Existe um único usuário de teste; não há cadastro de usuários.
+* Outra limitação do projeto EstudoList é a dependência de conexão com a internet e de um servidor para acessar o sistema, dificultando seu uso quando não há acesso à rede.
+
+## Próximos passos
+
+* \[x] Publicar o sistema na internet (deploy)
+* \[x] Mover os segredos do código para variáveis de ambiente
+* \[x] Minha ultima ideia: buscar por nome
+
+## Autor
+
+**\João Lucas de Oliveira Pimentel**
+
+* GitHub: [https://github.com/JoaoLucas-22](https://github.com/JoaoLucas-22)
+* E-mail: joao.pimentel.senai@gmail.com
+
+<!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
+

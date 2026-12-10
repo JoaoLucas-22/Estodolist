@@ -1,16 +1,18 @@
-import mysql.connector
-from mysql.connector import Error
+
+import os
+import psycopg
+from psycopg import Error
+from psycopg.rows import dict_row
 
 def conectar():
     try:
-        conexao = mysql.connector.connect(
-        host="localhost",     # Endereço
-        user="root",          # Usuário
-        password="senai",     # Senha
-        database="estodolist" # Database criado
+        conexao = psycopg.connect(
+            os.environ["DATABASE_URL"],
+            row_factory=dict_row,
+            prepare_threshold=None,
+            connect_timeout=10,
         )
-        cursor =  conexao.cursor(dictionary=True) # Devolve no formato Dict
-        # Retorna duas informações: Conexão e cursor
+        cursor = conexao.cursor()
         return conexao, cursor
     
     except Error as erro:
@@ -44,30 +46,6 @@ def inserir_tarefa(nome_tarefa,descricao,categoria,data_prazo,prioridade):
         cursor.close()
         conexao.close()
 
-def reabrir_tarefa(idtarefa):
-    conexao, cursor = conectar()
-
-    if conexao is None:
-        return False
-
-    try:
-        sql = """
-            UPDATE tarefa
-            SET status = 'Pendente'
-            WHERE idTarefa = %s
-        """
-        cursor.execute(sql, (idtarefa,))
-        conexao.commit()
-        return cursor.rowcount > 0
-
-    except Error as erro:
-        print(f"ERRO! Falha ao reabrir a tarefa: {erro}")
-        return False
-    finally:
-        cursor.close()
-        conexao.close()
-
-
 # ------------------------------------------------------------
 # Retorna todas as tarefas cadastradas no Banco de Dados
 def consultar_tarefas():
@@ -91,7 +69,6 @@ def consultar_tarefas():
                 categoria,
                 prioridade
               FROM tarefa
-              ORDER BY dataPrazo, FIELD(prioridade, 'ALTA', 'MEDIA', 'BAIXA')
               """
         # Executa o comando da variável SQL
         cursor.execute(sql)
@@ -113,23 +90,33 @@ def consultar_tarefas():
 # ------------------------------------------------------
 # Essa função marca como Concluída a tarefa indicada
 def concluir_tarefa(idtarefa):
-
     conexao, cursor = conectar()
-
     if conexao is None:
         return False
-
     try:
         sql = "UPDATE tarefa SET status = 'Concluída' WHERE idTarefa = %s"
         cursor.execute(sql,(idtarefa,))
-        
         conexao.commit() # Confirma a alteração nos dados
-
-        return cursor.rowcount > 0
-
+        return True
     except Error as erro:
         print(f"ERRO! Falha ao concluir a tarefa: {erro}")
         return False # Retorna Falso em caso de erro
+    finally:
+        cursor.close()
+        conexao.close()
+
+def reabrir_tarefa(idtarefa):
+    conexao, cursor = conectar()
+    if conexao is None:
+        return False
+    try:
+        sql = "UPDATE tarefa SET status = 'Pendente' WHERE idTarefa = %s"
+        cursor.execute(sql, (idtarefa,))
+        conexao.commit()  # Confirma a alteração nos dados
+        return cursor.rowcount > 0
+    except Error as erro:
+        print(f"ERRO! Falha ao reabrir a tarefa: {erro}")
+        return False  # Retorna Falso em caso de erro
     finally:
         cursor.close()
         conexao.close()
@@ -173,21 +160,14 @@ def alterar_tarefa(idtarefa,nome_tarefa,descricao,categoria,data_prazo,prioridad
 # ---------------------------
 # APAGAR TAREFA
 def apagar_tarefa(idtarefa):
-
     conexao, cursor = conectar()
-
     if conexao is None:
         return False
-
     try:
         sql = "DELETE FROM tarefa WHERE idTarefa = %s"
-
         cursor.execute(sql,(idtarefa,))
-        
         conexao.commit() # Confirma a exclusão nos dados
-
-        return cursor.rowcount > 0
-
+        return True
     except Error as erro:
         print(f"ERRO! Falha ao excluir a tarefa: {erro}")
         return False # Retorna Falso em caso de erro
@@ -195,20 +175,25 @@ def apagar_tarefa(idtarefa):
         cursor.close()
         conexao.close()
 
+# ---------------------------
+# BUSCAR TAREFA 
+
 def buscar_tarefa(idtarefa):
     conexao, cursor = conectar()
     if conexao is None:
         return None
     try:
         sql = """
-                SELECT idTarefa AS idtarefa, dataPrazo AS data_prazo, nomeTarefa AS nome_tarefa, status, descricao, categoria, prioridade FROM tarefa WHERE idTarefa = %s
+              SELECT idTarefa AS idtarefa, dataPrazo AS data_prazo,
+              nomeTarefa AS nome_tarefa, status, descricao, categoria,
+              prioridade
+              FROM tarefa WHERE idTarefa = %s
               """
         cursor.execute(sql, (idtarefa,))
-        return cursor.fetchone() # Um dicionário, ou None se não existir
-    except Error as erro:
-        print(f"ERRO! falha ao buscar a tarefa: {erro}")
+        return cursor.fetchone()  # Um dicionário, ou None se não existir
+    except Erro as erro:
+        print(f"ERRO! falha ao buscar tarefa: {erro}")
         return None
     finally:
         cursor.close()
         conexao.close()
-
