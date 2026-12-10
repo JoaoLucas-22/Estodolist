@@ -191,7 +191,7 @@ def buscar_tarefa(idtarefa):
               """
         cursor.execute(sql, (idtarefa,))
         return cursor.fetchone()  # Um dicionário, ou None se não existir
-    except Erro as erro:
+    except Error as erro:
         print(f"ERRO! falha ao buscar tarefa: {erro}")
         return None
     finally:

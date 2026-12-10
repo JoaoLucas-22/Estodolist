@@ -1,6 +1,8 @@
-# Segredos: NUNCA vão para o GitHub
 .env
-# Arquivos gerados
+.env.*
+!.env.example
 __pycache__/
-.venv
-.vercel
+*.pyc
+.venv/
+venv/
+.vercel/
